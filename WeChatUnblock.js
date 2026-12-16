@@ -23,7 +23,7 @@
     var q = $request.url.match(/[?&]url=([^&]+)/);
     if (q) { try { url = decodeURIComponent(q[1]); } catch (e) { url = q[1]; } }
   }
-  if (!url) { $done({}); return; }
+  if (!url) { $notification.post("微信拦截跳转", "没提取到原链接", ($request&&$request.url)||""); $done({}); return; }
   var html = '<!doctype html><html><head><meta charset="utf-8">' +
     '<meta http-equiv="refresh" content="0;url=' + url + '">' +
     '<script>location.replace(' + JSON.stringify(url) + ')</script></head>' +
